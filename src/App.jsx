@@ -10,7 +10,7 @@ import Chef from './pages/Chef'
 import { Empty } from './components/ui'
 export default function App() {
   const { pathname } = useLocation()
-  useEffect(()=>window.scrollTo(0,0),[pathname])
+  useEffect(()=>{ window.scrollTo(0,0) },[pathname])
   return <Routes>
     {['welcome','login','signup','forgot'].map(m=><Route key={m} path={'/'+m} element={<Auth key={m} mode={m}/>}/>)}
     <Route element={<Layout/>}>
