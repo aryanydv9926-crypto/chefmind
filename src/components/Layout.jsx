@@ -8,6 +8,7 @@ const Item = ([to,label,Icon]) => <NavLink key={to} to={to} end={to==='/'} class
 export default function Layout() {
   const { user, signOut } = useStore(), { pathname } = useLocation()
   if (!user) return <Navigate to="/welcome" replace/>
+  if (user.supabase && new URLSearchParams(window.location.search).has('reset')) return <Navigate to="/reset" replace/>
   return <div className="lg:pl-60">
     <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col gap-1 border-r border-clay/15 bg-white p-4 lg:flex">
       <Link to="/" className="mb-6 px-3"><Logo/></Link>

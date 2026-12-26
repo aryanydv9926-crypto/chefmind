@@ -12,7 +12,7 @@ export default function App() {
   const { pathname } = useLocation()
   useEffect(()=>{ window.scrollTo(0,0) },[pathname])
   return <Routes>
-    {['welcome','login','signup','forgot'].map(m=><Route key={m} path={'/'+m} element={<Auth key={m} mode={m}/>}/>)}
+    {['welcome','login','signup','forgot','reset'].map(m=><Route key={m} path={'/'+m} element={<Auth key={m} mode={m}/>}/>)}
     <Route element={<Layout/>}>
       <Route path="/" element={<Home/>}/><Route path="/explore" element={<Explore/>}/><Route path="/finder" element={<Finder/>}/>
       <Route path="/kitchen" element={<Kitchen/>}/><Route path="/healthy" element={<Healthy/>}/><Route path="/cookbook" element={<Cookbook/>}/>
